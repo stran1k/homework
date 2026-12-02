@@ -1,0 +1,474 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Признаки юридического лица</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Макет: горизонтальная колода слайдов; на каждом слайде слева смысл признака, справа «в документах» и «на практике»; цвет печати (синий штемпельный) как единственный акцент */
+:root {
+  --bg: #edf0f6;
+  --surface: #ffffff;
+  --fg: #0f1b33;
+  --muted: #4a5873;
+  --line: #cbd3e3;
+  --accent: #2340c8;
+  --accent-soft: #dde4fb;
+  --accent-ink: #ffffff;
+  --flag: #a8321e;
+  --flag-soft: #f8e3dd;
+  --display: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1220;
+    --surface: #151d30;
+    --fg: #e8ecf5;
+    --muted: #9aa7c0;
+    --line: #2a3550;
+    --accent: #93a8ff;
+    --accent-soft: #1e2a52;
+    --accent-ink: #0c1220;
+    --flag: #f09a86;
+    --flag-soft: #3a1f1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1220;
+  --surface: #151d30;
+  --fg: #e8ecf5;
+  --muted: #9aa7c0;
+  --line: #2a3550;
+  --accent: #93a8ff;
+  --accent-soft: #1e2a52;
+  --accent-ink: #0c1220;
+  --flag: #f09a86;
+  --flag-soft: #3a1f1a;
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.5 var(--body);
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+.deck {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+.deck::-webkit-scrollbar { display: none; }
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto;
+  display: flex;
+}
+.inner {
+  margin: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 1120px;
+  padding-block: 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 4.3rem); line-height: 1.04; }
+h2 { font-size: clamp(1.7rem, 3.8vw, 2.7rem); line-height: 1.1; }
+h3 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: clamp(1.02rem, 1.7vw, 1.2rem); line-height: 1.55; color: var(--muted); max-width: 62ch; }
+
+/* Титул */
+.cover { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 40px; align-items: center; }
+.cover .stack { display: flex; flex-direction: column; gap: 22px; }
+.cover .sub { font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--muted); max-width: 30ch; }
+.cover .meta { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.seal { width: 100%; max-width: 320px; justify-self: center; transform: rotate(-8deg); }
+.seal .s-line { fill: none; stroke: var(--accent); }
+.seal .s-text { fill: var(--accent); font-family: var(--display); font-weight: 600; }
+.seal .s-mono { fill: var(--accent); font-family: var(--mono); font-weight: 500; }
+
+/* Слайд 2 */
+.head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+.def { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
+.def .law { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 12px; }
+.def .law p { font-size: 1.08rem; line-height: 1.55; }
+.def .law .ref { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.four .item { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.four .item b { font-size: 1.02rem; font-weight: 600; }
+.four .item span { font-size: 0.92rem; color: var(--muted); }
+.four .item code { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); }
+
+/* Слайды признаков */
+.pips { display: flex; gap: 6px; align-items: center; }
+.pips i { display: block; width: 26px; height: 6px; border-radius: 1px; background: var(--line); }
+.pips i.on { background: var(--accent); }
+.sign-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.panel { border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel.doc { background: var(--surface); border: 1px solid var(--line); }
+.panel.practice { background: var(--accent-soft); border: 1px solid transparent; }
+.panel ul { padding-left: 1.1em; display: flex; flex-direction: column; gap: 10px; }
+.panel li { line-height: 1.45; }
+.panel li::marker { color: var(--accent); }
+.where { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.where b { font-weight: 500; color: var(--accent); }
+
+/* Таблица */
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--bg); }
+td:first-child { font-weight: 600; width: 22%; }
+td.flag { color: var(--flag); }
+.note { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
+
+/* Финал */
+.finale { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.finale .panel h3.flagh { color: var(--flag); }
+.finale .panel.not { background: var(--surface); border: 1px solid var(--line); }
+.finale dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.finale dt { font-weight: 600; }
+.finale dd { margin: 2px 0 0; color: var(--muted); font-size: 0.93rem; }
+.disclaimer { font-size: 0.8rem; color: var(--muted); margin-top: 18px; }
+
+/* Навигация */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.nav .bar { position: absolute; left: 0; top: -1px; height: 2px; background: var(--accent); width: 0; transition: width 0.25s ease; }
+.nav .count { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4.5ch; }
+.nav .label { flex: 1; min-width: 0; font-size: 0.9rem; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav button {
+  font: inherit; font-weight: 600; font-size: 0.9rem;
+  color: var(--accent-ink); background: var(--accent);
+  border: 0; border-radius: 4px; padding: 8px 16px; cursor: pointer;
+}
+.nav button.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.nav button:disabled { opacity: 0.35; cursor: default; }
+.nav button:focus-visible, .deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .cover { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .seal { max-width: 200px; order: -1; justify-self: start; }
+  .def, .cols, .finale { grid-template-columns: minmax(0, 1fr); }
+  .four { grid-template-columns: minmax(0, 1fr); }
+  .inner { padding-block: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .nav .bar { transition: none; } }
+</style>
+
+<main class="deck" id="deck" tabindex="0" aria-label="Презентация">
+
+  <!-- 1. Титул -->
+  <section class="slide" data-title="Титул">
+    <div class="inner cover">
+      <div class="stack">
+        <p class="eyebrow">Гражданское право · ГК РФ, ст. 48</p>
+        <h1>Признаки юридического лица</h1>
+        <p class="sub">Как их увидеть в документах и практике</p>
+        <p class="meta">Мини-презентация · 8 слайдов · листайте стрелками</p>
+      </div>
+      <svg class="seal" viewBox="0 0 320 320" role="img" aria-label="Круглая печать-иллюстрация с надписью ЕГРЮЛ">
+        <defs><path id="ring" d="M160,160 m-116,0 a116,116 0 1,1 232,0 a116,116 0 1,1 -232,0"/></defs>
+        <circle class="s-line" cx="160" cy="160" r="150" stroke-width="4"/>
+        <circle class="s-line" cx="160" cy="160" r="136" stroke-width="1.5"/>
+        <circle class="s-line" cx="160" cy="160" r="88" stroke-width="2"/>
+        <text class="s-text" font-size="16"><textPath href="#ring" textLength="716" lengthAdjust="spacing">ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ · ПРИМЕР ·</textPath></text>
+        <text class="s-text" x="160" y="158" font-size="36" text-anchor="middle">ЕГРЮЛ</text>
+        <text class="s-mono" x="160" y="184" font-size="12" text-anchor="middle">ОГРН · 13 цифр</text>
+        <text class="s-mono" x="160" y="202" font-size="12" text-anchor="middle">ИНН · 10 цифр</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. Определение и четыре признака -->
+  <section class="slide" data-title="Что говорит закон">
+    <div class="inner">
+      <div class="head">
+        <p class="eyebrow">Основа</p>
+        <h2>Юридическое лицо: что говорит закон</h2>
+      </div>
+      <div class="def">
+        <div class="law">
+          <p>Юридическое лицо — организация, у которой есть обособленное имущество, которая отвечает им по своим долгам, от своего имени заключает сделки и может быть истцом и ответчиком в суде.</p>
+          <p>Организация считается созданной со дня, когда в ЕГРЮЛ внесена запись о её создании.</p>
+          <p class="ref">ГК РФ, ст. 48 и ст. 51</p>
+        </div>
+        <div class="four">
+          <div class="item"><b>Организационное единство</b><span>Есть органы и порядок принятия решений.</span><code>Устав, ЕГРЮЛ</code></div>
+          <div class="item"><b>Обособленное имущество</b><span>Имущество отделено от имущества участников.</span><code>Баланс, капитал</code></div>
+          <div class="item"><b>Самостоятельная ответственность</b><span>По долгам отвечает сама организация.</span><code>ГК РФ, ст. 56</code></div>
+          <div class="item"><b>Выступление от своего имени</b><span>Сама заключает договоры и участвует в суде.</span><code>Реквизиты, договоры</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Организационное единство -->
+  <section class="slide" data-title="Организационное единство">
+    <div class="inner">
+      <div class="head">
+        <div class="sign-top">
+          <p class="eyebrow">Признак · опора: ст. 52 ГК РФ и доктрина</p>
+          <div class="pips" aria-label="Первый из четырёх признаков"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+        <h2>Организационное единство</h2>
+        <p class="lead">У организации есть внутренняя структура: органы управления, подчинение и порядок решений. Она действует как единое целое, а не как набор людей.</p>
+      </div>
+      <div class="cols">
+        <div class="panel doc">
+          <h3>В документах</h3>
+          <ul>
+            <li>Устав: какие органы есть и какие у них полномочия.</li>
+            <li>Выписка из ЕГРЮЛ: участники и лицо, которое действует без доверенности (директор).</li>
+            <li>Протоколы собраний, приказ о назначении директора.</li>
+          </ul>
+        </div>
+        <div class="panel practice">
+          <h3>На практике</h3>
+          <ul>
+            <li>Договор подписывает директор по уставу или представитель по доверенности.</li>
+            <li>Решения принимаются по процедуре, а не «по звонку» одного участника.</li>
+            <li>Состав органов в ЕГРЮЛ совпадает с внутренними документами.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="where"><b>Где искать</b> ЕГРЮЛ → «Сведения о лице, имеющем право без доверенности действовать от имени юридического лица»</p>
+    </div>
+  </section>
+
+  <!-- 4. Обособленное имущество -->
+  <section class="slide" data-title="Обособленное имущество">
+    <div class="inner">
+      <div class="head">
+        <div class="sign-top">
+          <p class="eyebrow">Признак · опора: ст. 48 ГК РФ</p>
+          <div class="pips" aria-label="Второй из четырёх признаков"><i></i><i class="on"></i><i></i><i></i></div>
+        </div>
+        <h2>Обособленное имущество</h2>
+        <p class="lead">Имущество принадлежит организации, а не её участникам, и отражено в самостоятельном балансе или смете.</p>
+      </div>
+      <div class="cols">
+        <div class="panel doc">
+          <h3>В документах</h3>
+          <ul>
+            <li>Бухгалтерский баланс: активы, обязательства, капитал.</li>
+            <li>Уставный капитал в ЕГРЮЛ. Для ООО минимум 10 000 ₽.</li>
+            <li>Выписка из ЕГРН: недвижимость записана на организацию.</li>
+          </ul>
+        </div>
+        <div class="panel practice">
+          <h3>На практике</h3>
+          <ul>
+            <li>Расчётный счёт открыт на организацию, а не на директора.</li>
+            <li>Имущество куплено и учтено на организации, участники не используют его как личное.</li>
+            <li>Личные и корпоративные деньги не смешаны. Смешение суд учитывает в спорах об ответственности контролирующих лиц.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="where"><b>Где искать</b> ГИР БО (bo.nalog.gov.ru) → бухгалтерская отчётность; ЕГРЮЛ → «Сведения об уставном капитале»</p>
+    </div>
+  </section>
+
+  <!-- 5. Самостоятельная ответственность -->
+  <section class="slide" data-title="Самостоятельная ответственность">
+    <div class="inner">
+      <div class="head">
+        <div class="sign-top">
+          <p class="eyebrow">Признак · опора: ст. 56 ГК РФ</p>
+          <div class="pips" aria-label="Третий из четырёх признаков"><i></i><i></i><i class="on"></i><i></i></div>
+        </div>
+        <h2>Самостоятельная ответственность</h2>
+        <p class="lead">Организация отвечает по долгам всем своим имуществом. Участники, как правило, по её долгам не отвечают.</p>
+      </div>
+      <div class="cols">
+        <div class="panel doc">
+          <h3>В документах</h3>
+          <ul>
+            <li>Устав и ЕГРЮЛ: организационно-правовая форма (ООО, АО и т. д.) определяет, кто и как отвечает.</li>
+            <li>Договор: стороной обязательства указана организация, а не участник.</li>
+            <li>Для ООО участник рискует в пределах стоимости своей доли (ст. 87 ГК РФ).</li>
+          </ul>
+        </div>
+        <div class="panel practice">
+          <h3>На практике</h3>
+          <ul>
+            <li>Кредитор взыскивает долг с организации, а не с её владельцев.</li>
+            <li>Исключения: субсидиарная ответственность контролирующих лиц, поручительство, доведение до банкротства.</li>
+            <li>Оценка надёжности: сколько активов у организации против её обязательств.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="where"><b>Где искать</b> Устав → раздел об участниках; договор → преамбула и реквизиты сторон</p>
+    </div>
+  </section>
+
+  <!-- 6. Выступление от своего имени -->
+  <section class="slide" data-title="Выступление от своего имени">
+    <div class="inner">
+      <div class="head">
+        <div class="sign-top">
+          <p class="eyebrow">Признак · опора: ст. 48, 51, 54 ГК РФ</p>
+          <div class="pips" aria-label="Четвёртый из четырёх признаков"><i></i><i></i><i></i><i class="on"></i></div>
+        </div>
+        <h2>Выступление от своего имени</h2>
+        <p class="lead">Организация сама приобретает права и обязанности, заключает договоры и участвует в суде как истец или ответчик.</p>
+      </div>
+      <div class="cols">
+        <div class="panel doc">
+          <h3>В документах</h3>
+          <ul>
+            <li>Выписка или лист записи ЕГРЮЛ: ОГРН, дата внесения записи о создании.</li>
+            <li>Наименование и место нахождения по ст. 54 ГК РФ.</li>
+            <li>Реквизиты в договоре: наименование, ИНН, ОГРН, подпись директора.</li>
+          </ul>
+        </div>
+        <div class="panel practice">
+          <h3>На практике</h3>
+          <ul>
+            <li>Иск подаётся к организации, её идентифицируют по ИНН и ОГРН.</li>
+            <li>Банк, налоговая и контрагенты работают именно с этим ИНН.</li>
+            <li>Печать не признак юридического лица: для ООО и АО она необязательна с 2016 года.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="where"><b>Формат</b> ОГРН — 13 цифр · ИНН юридического лица — 10 цифр · КПП — 9 цифр</p>
+    </div>
+  </section>
+
+  <!-- 7. Таблица проверки -->
+  <section class="slide" data-title="Проверка контрагента">
+    <div class="inner">
+      <div class="head">
+        <p class="eyebrow">Практика</p>
+        <h2>Что проверить в документах контрагента</h2>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Документ</th><th>Что смотреть</th><th>Тревожный сигнал</th></tr></thead>
+          <tbody>
+            <tr><td>Выписка из ЕГРЮЛ</td><td>Статус «действующее», ОГРН, адрес, директор, участники</td><td class="flag">Запись о недостоверности сведений, ликвидация, исключение</td></tr>
+            <tr><td>Устав</td><td>Органы, полномочия директора, лимиты и порядок одобрения сделок</td><td class="flag">Крупная сделка без нужного одобрения</td></tr>
+            <tr><td>Бухотчётность</td><td>Активы, обязательства, капитал за последние годы</td><td class="flag">Отчётность не сдаётся, активов нет</td></tr>
+            <tr><td>Доверенность или приказ</td><td>Срок, объём полномочий, кто подписал</td><td class="flag">Срок истёк, полномочий на сделку нет</td></tr>
+            <tr><td>Реквизиты в договоре</td><td>ИНН, ОГРН, наименование и адрес совпадают с ЕГРЮЛ</td><td class="flag">Расхождения в написании или адресе</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Выписку из ЕГРЮЛ бесплатно можно получить на egrul.nalog.ru, ещё есть сервис ФНС «Прозрачный бизнес» (pb.nalog.ru).</p>
+    </div>
+  </section>
+
+  <!-- 8. Что не юрлицо и выводы -->
+  <section class="slide" data-title="Итоги">
+    <div class="inner">
+      <div class="head">
+        <p class="eyebrow">Итоги</p>
+        <h2>Что похоже на юрлицо, но им не является</h2>
+      </div>
+      <div class="finale">
+        <div class="panel not">
+          <h3 class="flagh">Не юридические лица</h3>
+          <dl>
+            <dt>Индивидуальный предприниматель</dt>
+            <dd>Физическое лицо с регистрацией. Отвечает всем личным имуществом.</dd>
+            <dt>Филиал и представительство</dt>
+            <dd>Подразделения организации. Действуют по доверенности (ст. 55 ГК РФ).</dd>
+            <dt>Простое товарищество</dt>
+            <dd>Договор о совместной деятельности, отдельного лица не создаёт.</dd>
+          </dl>
+        </div>
+        <div class="panel practice">
+          <h3>Что запомнить</h3>
+          <ul>
+            <li>Четыре признака работают вместе: достаточно «потерять» один, и вопрос уходит в суд.</li>
+            <li>Внешнее подтверждение — запись в ЕГРЮЛ. Признаки видны в уставе, балансе и договорах.</li>
+            <li>Проверяйте и документы, и поведение: кто подписывает, на чей счёт идут деньги.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer">Материал информационный и не заменяет консультацию юриста. Номера статей даны по ГК РФ; перед использованием сверьтесь с действующей редакцией.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav" aria-label="Навигация по слайдам">
+  <div class="bar" id="bar"></div>
+  <button class="ghost" id="prev" type="button" aria-label="Предыдущий слайд">← Назад</button>
+  <span class="count" id="count">1 / 8</span>
+  <span class="label" id="label"></span>
+  <button id="next" type="button" aria-label="Следующий слайд">Далее →</button>
+</nav>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.children);
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var count = document.getElementById('count');
+  var label = document.getElementById('label');
+  var bar = document.getElementById('bar');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var idx = 0;
+
+  function update() {
+    count.textContent = (idx + 1) + ' / ' + slides.length;
+    label.textContent = slides[idx].getAttribute('data-title') || '';
+    bar.style.width = ((idx + 1) / slides.length * 100) + '%';
+    prev.disabled = idx === 0;
+    next.disabled = idx === slides.length - 1;
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  deck.addEventListener('scroll', function () {
+    var i = Math.round(deck.scrollLeft / deck.clientWidth);
+    if (i !== idx) { idx = i; update(); }
+  }, { passive: true });
+  prev.addEventListener('click', function () { go(idx - 1); });
+  next.addEventListener('click', function () { go(idx + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  window.addEventListener('resize', function () { deck.scrollTo({ left: idx * deck.clientWidth, behavior: 'auto' }); });
+  update();
+})();
+</script>
+
+</body></html>
